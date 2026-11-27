@@ -1,0 +1,495 @@
+Proyecto: Transformación de un aula convencional en un aula digitalizada
+El objetivo del proyecto es transformar una aula tradicional en un aula informática moderna, equipada con ordenadores para los alumnos, un ordenador para el profesor, una infraestructura de red cableada, un rack principal con servidor DHCP y firewall, y distintos servicios de red para facilitar la conectividad, la seguridad y la gestión de los equipos.
+1. Distribución física del aula
+El aula estará formada por 4 filas de mesas con 5 ordenadores en cada fila, además de una mesa del profesor con su propio ordenador.
+- 20 ordenadores para alumnos.
+- 1 ordenador para el profesor.
+- 4 switches de acceso, uno por fila.
+- 1 rack principal.
+- 1 switch central de distribución.
+- 1 servidor de red.
+- 1 firewall.
+- Cableado Ethernet estructurado.
+- Rosetas de red debajo de las mesas.
+- Conexión a Internet.
+En total, habrá 21 ordenadores.
+2. Distribución del aula
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+12
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+La distribución se organizará de la siguiente forma:
+Zona	Equipamiento	Conexión
+Fila 1	5 ordenadores	Switch 1
+Fila 2	5 ordenadores	Switch 2
+Fila 3	5 ordenadores	Switch 3
+Fila 4	5 ordenadores	Switch 4
+Mesa profesor	1 ordenador	Switch central o switch dedicado
+Rack principal	Servidor, firewall, switch central, patch panel	Red troncal
+
+Los switches de cada fila estarán situados debajo de las mesas o en un lugar protegido, con ventilación adecuada y fijación segura. El cableado se instalará por debajo de las mesas, utilizando canaletas para evitar cables sueltos, tropiezos y daños.
+3. Esquema de la topología de red
+La topología que se utilizará será una topología en estrella extendida, donde los switches de cada fila se conectan a un switch central situado en el rack principal.
+Internet
+Proveedor de Internet (ISP)
+
+Firewall
+Seguridad · Filtrado · NAT
+
+Switch central gestionable
+Distribución de la red en el rack
+
+Switch fila 1
+5 PCs
+
+
+
+
+
+
+
+
+
+
+
+Switch fila 2
+5 PCs
+
+
+
+
+
+
+
+
+
+
+
+Switch fila 3
+5 PCs
+
+
+
+
+
+
+
+
+
+
+
+Switch fila 4
+5 PCs
+
+
+
+
+
+
+
+
+
+
+
+
+Mesa del profesor
+PC conectado al switch central o a un switch de acceso independiente
+Servidor del aula
+DHCP · DNS · Gestión · Archivos
+
+Funcionamiento de la conexión
+1. Internet llega al aula mediante el router o la ONT del proveedor.
+2. El tráfico pasa al firewall, que controla las conexiones y protege la red.
+3. El firewall se conecta al switch central del rack.
+4. El switch central conecta con los cuatro switches de las filas mediante cableado estructurado.
+5. Cada switch de fila conecta los cinco ordenadores de sus mesas.
+6. El ordenador del profesor se conecta directamente al switch central o a un switch de gestión.
+7. El servidor se conecta al switch central para proporcionar los servicios de red.
+Las conexiones entre el rack y los switches de las filas se realizarán mediante cable Ethernet instalado en canaletas, bandejas o conducciones. En el rack se utilizará un patch panel para organizar las conexiones y facilitar el mantenimiento.
+
+4. Equipamiento necesario
+Equipamiento	Cantidad	Función
+Ordenadores para alumnos	20	Trabajo y actividades educativas
+Ordenador del profesor	1	Control y preparación de clases
+Switches de acceso de 8 puertos	4	Conectar los 5 PCs de cada fila
+Switch central gestionable de 24 puertos	1	Distribuir y gestionar la red
+Firewall	1	Seguridad y control de tráfico
+Servidor	1	Servicios de red
+Rack de comunicaciones	1	Alojar equipos de red
+Patch panel de 24 puertos	1	Organización del cableado
+Rosetas RJ45	25 aprox.	Tomas de red para equipos y uplinks
+Cable Ethernet Cat 6	Según instalación	Conexiones de red
+Canaletas	Según instalación	Protección del cableado
+UPS / SAI	1	Protección eléctrica y autonomía
+Router/ONT del ISP	1	Acceso a Internet
+
+Recomiendo switches Gigabit Ethernet, preferiblemente gestionables para poder configurar VLAN, controlar el tráfico y mejorar la seguridad de la red.
+5. Cableado de red y conexión de las mesas
+El cableado se instalará por debajo de las mesas, protegido mediante canaletas y bandejas. De esta manera, los cables no estarán a la vista ni obstaculizarán el paso de los alumnos.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+9
+
+
+
+
+
+
+
+
+
+
+
+Cableado de cada fila
+En cada fila se instalará un switch de 8 puertos Gigabit:
+- 5 puertos para los ordenadores de los alumnos.
+- 1 puerto para la conexión de subida (uplink) hacia el rack principal.
+- 2 puertos libres para ampliaciones, impresoras u otros dispositivos.
+Cada ordenador se conectará al switch de su fila mediante un cable Ethernet Cat 6.
+
+El switch de cada fila se conectará a una roseta RJ45 situada debajo o cerca de las mesas. Esa roseta estará cableada hasta el rack principal, donde se conectará al patch panel y posteriormente al switch central.
+
+Esquema de una fila:
+PC 1 ─────┐
+PC 2 ─────┤
+PC 3 ─────┤
+PC 4 ─────┼── Switch de 8 puertos
+PC 5 ─────┘          │
+                     │ Cable Cat 6
+                     ▼
+               Roseta RJ45
+                     │
+            Cableado estructurado
+                     │
+                     ▼
+             Patch panel (rack)
+                     │
+                     ▼
+              Switch central
+
+
+Se recomienda utilizar cableado Cat 6 para conseguir una conexión Gigabit estable y permitir futuras ampliaciones.
+
+6. Rack principal de comunicaciones
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7
+
+
+
+
+
+
+
+
+
+
+
+El rack será el punto central de la infraestructura de comunicaciones del aula. En él se instalarán todos los dispositivos que permiten gestionar, proteger y distribuir la red.
+Componentes del rack
+Elemento	Función
+Router/ONT	Recibir la conexión a Internet
+Firewall	Filtrar conexiones y proteger la red
+Switch central	Distribuir la conexión a las filas
+Patch panel	Organizar el cableado de las rosetas
+Servidor	Gestionar los servicios de red
+UPS/SAI	Proteger los equipos frente a cortes eléctricos
+Rack	Organizar y proteger todos los componentes
+
+Se colocarán los equipos de forma ordenada, identificando cada puerto y cada cable mediante etiquetas, por ejemplo: F1-UPLINK, F2-UPLINK, F3-UPLINK, F4-UPLINK y PROFESOR.
+
+7. Servicios de red incluidos
+El aula digitalizada dispondrá de diferentes servicios de red para que los ordenadores puedan conectarse, comunicarse, acceder a Internet y utilizar recursos compartidos.
+
+
+
+
+
+
+
+
+
+
+1. DHCP — Asignación automática de IP
+
+Asignará automáticamente a cada ordenador una dirección IP, máscara de subred, puerta de enlace y servidor DNS, evitando configurar manualmente cada equipo.
+
+
+
+
+
+
+
+
+
+
+
+
+
+2. DNS — Resolución de nombres
+
+Traducirá nombres de dominio, como www.google.com, a direcciones IP para facilitar el acceso a páginas web y servicios.
+
+
+
+
+
+
+
+
+
+
+
+
+
+3. Firewall — Seguridad de red
+
+Controlará el tráfico entrante y saliente, bloqueará conexiones no autorizadas, permitirá las conexiones necesarias y aplicará reglas de seguridad.
+
+
+
+
+
+
+
+
+
+
+
+
+
+4. Servidor de archivos
+
+Permitirá almacenar, compartir y organizar documentos, actividades, ejercicios y recursos educativos para alumnos y profesores.
+
+
+
+
+
+
+
+
+
+
+
+
+
+5. Servicio de directorio (AD o LDAP)
+
+Permitirá gestionar usuarios, contraseñas, permisos y equipos desde un punto central, especialmente útil si se utiliza Windows.
+
+
+
+
+
+
+
+
+
+
+
+
+
+6. Servicio de impresión
+
+Gestionará una impresora compartida en la red, permitiendo que los alumnos y el profesor puedan imprimir documentos con permisos controlados.
+
+
+
+
+
+
+
+
+
+
+
+
+
+7. Monitorización de red
+
+Permitirá comprobar el estado de los switches, ordenadores, servidor y conexión a Internet, así como detectar fallos.
+
+
+
+
+
+
+
+
+
+
+
+
+
+8. NTP — Sincronización horaria
+
+Sincronizará la hora de todos los dispositivos de la red, necesaria para registros, seguridad y administración.
+
+
+
+Servicios adicionales recomendados
+- VLAN: separación lógica de la red entre alumnos, profesor, servidores y administración.
+- Wi-Fi: conexión inalámbrica para dispositivos portátiles, tablets y otros equipos.
+- Copias de seguridad: respaldos de los documentos y de la configuración del servidor.
+- Gestión remota: administración de ordenadores y actualizaciones de software.
+- Portal educativo: acceso a plataformas educativas locales o web.
+8. Plan de direccionamiento IP y VLAN
+Para mejorar la seguridad y la organización, se dividirá la red en varias VLAN (redes virtuales).
+VLAN	Nombre	Red IP	Uso
+VLAN 10	ALUMNOS	192.168.10.0/24	Ordenadores de los alumnos
+VLAN 20	PROFESOR	192.168.20.0/24	Ordenador del profesor
+VLAN 30	SERVIDORES	192.168.30.0/24	DHCP, DNS, archivos
+VLAN 40	GESTIÓN	192.168.40.0/24	Administración de switches y equipos
+VLAN 50	WIFI	192.168.50.0/24	Dispositivos inalámbricos
+
+La puerta de enlace de cada VLAN estará configurada en el firewall, que permitirá o bloqueará la comunicación entre las distintas redes.
+Ejemplo de asignación de direcciones
+Dispositivo	IP
+Firewall VLAN 10	192.168.10.1
+Firewall VLAN 20	192.168.20.1
+Firewall VLAN 30	192.168.30.1
+Firewall VLAN 40	192.168.40.1
+Servidor DHCP/DNS	192.168.30.10
+Servidor de archivos	192.168.30.20
+Switch central	192.168.40.2
+Switch fila 1	192.168.40.11
+Switch fila 2	192.168.40.12
+Switch fila 3	192.168.40.13
+Switch fila 4	192.168.40.14
+PC profesor	DHCP VLAN 20
+PCs alumnos	DHCP VLAN 10
+
+Los ordenadores de los alumnos obtendrán las IP automáticamente mediante DHCP, por ejemplo, dentro del rango 192.168.10.100 – 192.168.10.220.
+
+El servidor DHCP tendrá configurados diferentes ámbitos de direcciones para las distintas VLAN, utilizando DHCP Relay si el servidor está ubicado en una VLAN diferente.
+
+9. Seguridad de la infraestructura
+Para proteger el aula y evitar problemas de seguridad se implementarán las siguientes medidas:
+- Firewall para controlar el tráfico de Internet y las conexiones internas.
+- Separación entre la VLAN de alumnos y la VLAN del profesor.
+- Acceso restringido a la VLAN de servidores.
+- Contraseñas seguras para administrar switches, firewall y servidor.
+- Bloqueo de puertos de switch que no estén en uso.
+- Actualización periódica de los ordenadores y servidores.
+- Antivirus o protección de endpoints en los equipos.
+- Copias de seguridad periódicas de los datos.
+- Protección física del rack mediante llave.
+- UPS/SAI para evitar apagados inesperados.
+- Filtrado de contenido web, si el firewall lo permite.
+- Control de acceso a los archivos compartidos mediante permisos.
+
+10. Esquema general completo
+Este sería el esquema lógico final del proyecto:
+                       INTERNET
+                          │
+                    ROUTER / ONT
+                          │
+                       FIREWALL
+                  (NAT / SEGURIDAD)
+                          │
+                SWITCH CENTRAL (RACK)
+          ┌───────────┬────────┼───────────┐
+          │           │        │           │
+      SERVIDOR    PROFESOR  SWITCH 1   SWITCH 2
+      DHCP/DNS      PC        │           │
+      ARCHIVOS                 5 PCs       5 PCs
+          │
+      SWITCH 3                 SWITCH 4
+          │                       │
+        5 PCs                   5 PCs
+
+  Cableado estructurado Cat 6 mediante rosetas,
+  patch panel y canaletas debajo de las mesas.
+
+
+11. Resultado final del proyecto
+Con esta transformación se conseguirá convertir el aula convencional en un aula digitalizada que dispone de:
+- 21 ordenadores conectados a la red.
+- Conectividad Gigabit mediante cable Ethernet.
+- Un rack principal con servidor, firewall, switch central y patch panel.
+- Cuatro switches de acceso, uno para cada fila.
+- Cableado estructurado Cat 6 organizado por debajo de las mesas.
+- Servicio DHCP para asignar direcciones IP automáticamente.
+- Servicio DNS para resolver nombres.
+- Servidor de archivos para compartir recursos.
+- Gestión centralizada de usuarios y equipos.
+- VLAN para mejorar la seguridad y organización.
+- Firewall para controlar el acceso a Internet.
+- Servicios de impresión, monitorización y copias de seguridad.
+Conclusión: La infraestructura propuesta permitirá que los alumnos y el profesor trabajen de forma eficiente, con una conexión estable, segura y centralizada. Además, el diseño será escalable, ya que permitirá añadir nuevos ordenadores, impresoras, puntos de acceso Wi-Fi y otros dispositivos sin tener que modificar toda la instalación.
+
+Si quieres, puedo prepararte también el plano visual del aula con las 4 filas de 5 ordenadores, las rosetas, los switches debajo de las mesas y el rack, como un dibujo técnico para entregar en el proyecto.
